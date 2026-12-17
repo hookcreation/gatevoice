@@ -7,7 +7,7 @@ import type { Template } from '../lib/types';
 import { checkTemplate, describeProblems } from '../lib/validate';
 import { useApp } from '../state/store';
 import { BlankChips } from './BlankChips';
-import { MACHINE_DRAFT } from './TemplateEditor';
+import { MACHINE_DRAFT, langNames } from './TemplateEditor';
 
 export function CreateTemplate() {
   const { saveTemplate, openEditor } = useApp();
@@ -24,7 +24,7 @@ export function CreateTemplate() {
     setBusy(true);
     setMsg(`Translating into ${LANGUAGES.length} languages…`);
     try {
-      const t = await translateTemplate(english, LANGUAGE_CODES);
+      const { t, skipped } = await translateTemplate(english, LANGUAGE_CODES);
       setMsg('Checking what each passenger will hear…');
       let back: Record<string, string> | undefined;
       try {
@@ -46,7 +46,15 @@ export function CreateTemplate() {
       const problems = checkTemplate(english, t, LANGUAGES);
       if (problems.length) {
         // Don't lose the work: open it in the editor so staff can fix it.
-        openEditor({ template, isNew: true, note: ['Fix these before saving:', ...describeProblems(problems, LANGUAGES)].join(' ') });
+        // Languages the browser couldn't translate get their own plain note.
+        const others = problems.filter((p) => !(p.kind === 'empty-translation' && skipped.includes(p.lang)));
+        const note = [
+          ...(skipped.length
+            ? [`Translated free on this phone. Its browser can't translate ${langNames(skipped)}: type ${skipped.length > 1 ? 'those' : 'that'} by hand.`]
+            : []),
+          ...(others.length ? ['Fix these before saving:', ...describeProblems(others, LANGUAGES)] : []),
+        ].join(' ');
+        openEditor({ template, isNew: true, note });
         setMsg('Some translations need fixing. They are open in the editor.');
       } else {
         await saveTemplate(template);

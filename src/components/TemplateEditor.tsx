@@ -10,6 +10,12 @@ import { BlankChips } from './BlankChips';
 export const MACHINE_DRAFT = 'draft: machine translation, needs native-speaker check';
 export const HAND_DRAFT = 'draft: edited by hand, needs native-speaker check';
 
+/** "Dari and Pashto" from language codes. */
+export function langNames(codes: readonly string[]): string {
+  const names = codes.map((c) => LANGUAGES.find((l) => l.code === c)?.english ?? c);
+  return names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names.join('');
+}
+
 /** Edit any template: title, section, English and each translation by hand. */
 export function TemplateEditor() {
   const { editing } = useApp();
@@ -60,11 +66,17 @@ function EditorForm({ draft }: { draft: EditDraft }) {
     setBusy('translate');
     setMsg([`Translating into ${LANGUAGES.length} languages…`]);
     try {
-      const fresh = await translateTemplate(english, LANGUAGE_CODES);
-      setT(fresh);
+      const { t: fresh, skipped } = await translateTemplate(english, LANGUAGE_CODES);
+      // Keep anything already typed for a language the browser can't translate.
+      const merged = { ...fresh };
+      for (const c of skipped) merged[c] = t[c] ?? '';
+      setT(merged);
       setBack({});
-      setReview(Object.fromEntries(LANGUAGE_CODES.map((c) => [c, MACHINE_DRAFT])));
-      await checkMeaning(fresh); // meaning check runs automatically
+      setReview((p) => Object.fromEntries(LANGUAGE_CODES.map((c) => [c, skipped.includes(c) ? (p[c] ?? HAND_DRAFT) : MACHINE_DRAFT])));
+      await checkMeaning(merged); // meaning check runs automatically
+      if (skipped.length) {
+        setMsg((m) => [...m, `This browser can't translate ${langNames(skipped)}. Type ${skipped.length > 1 ? 'those' : 'that'} by hand.`]);
+      }
     } catch (e) {
       setMsg([apiErrorMessage(e)]);
       setBusy(null);

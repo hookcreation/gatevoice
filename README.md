@@ -60,6 +60,7 @@ GateVoice/
 ```
 
 - **Translation, Check meaning and Live talk** call the [Claude API](https://platform.claude.com) (`claude-opus-5-5` by default) from the Worker. Every translation uses the rules in [`worker/src/prompts.ts`](worker/src/prompts.ts) as its system prompt: be faithful, translate what staff *mean*, make bad news sincerely apologetic, copy `{blanks}` exactly, and keep sentences short and plain. Template translations come back as schema-checked JSON. Server-side refusal fallbacks are on, so an ordinary message that's wrongly declined is retried on a fallback model.
+- **Free fallback: the browser's own translator.** When the Worker isn't set up (or the phone is offline), translation, Check meaning and Live talk use the browser's built-in [Translator API](https://developer.chrome.com/docs/ai/translator-api) instead: on the device, free, and offline once a language is downloaded. It works in Chrome on desktop (138+) and on supported Android phones (161+), for Russian, Chinese, German, Italian and Korean. It does **not** cover Dari or Pashto, and Safari doesn't have it, so those translations are typed by hand. The first use of each language downloads it, which can take a minute or two. These translations don't follow the tone rules above (for example, Italian may come out informal), so have a native speaker check them.
 - **The API keys stay on the server.** The app sends only a random device id. The Worker rate-limits each device (20 requests a minute) and each IP (60 a minute).
 - No accounts, no cloud sync, no tracking.
 
