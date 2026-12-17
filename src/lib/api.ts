@@ -52,6 +52,9 @@ async function call(path: string, init: RequestInit & { timeoutMs?: number } = {
     /* not JSON */
   }
   if (res.status === 429) code = 'rate_limited';
+  // A static host with no GateVoice backend (e.g. GitHub Pages without
+  // VITE_API_BASE) answers 404/405: treat it as "not set up".
+  if (res.status === 404 || res.status === 405 || res.status === 501) code = 'not_configured';
   throw new ApiError(code);
 }
 

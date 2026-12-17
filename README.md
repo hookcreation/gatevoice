@@ -125,6 +125,14 @@ To check the server, open `https://<your-address>/api/health`. It shows which fe
 
 **Updating:** run `npm run deploy` again. Installed phones pick up the new version the next time the app is opened online.
 
+**GitHub Pages (app only):** the workflow in `.github/workflows/pages.yml` builds the app and publishes it on every push to `main`.
+
+1. In the repo, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
+2. Push to `main`, or run the workflow from the **Actions** tab. The app appears at `https://<user>.github.io/<repo>/`.
+3. Pages can't run the backend, so phrases, templates, Show passenger and share packs work, but translation and cloud speech say "not set up". To turn them on, deploy the Worker as above, then:
+   - add `https://<user>.github.io` to `ALLOWED_ORIGINS` in `worker/wrangler.toml` and run `npm run deploy` again;
+   - in the GitHub repo, add a variable `VITE_API_BASE` set to the Worker address (**Settings → Secrets and variables → Actions → Variables**), then re-run the Pages workflow.
+
 **Other hosts:** the app is a static site (`dist/`) and can go on any HTTPS host. The backend is the Worker. If they're on different addresses, set `VITE_API_BASE` (see `.env.example`) before `npm run build`, and add the app's origin to `ALLOWED_ORIGINS` in `wrangler.toml`.
 
 **Later: app stores.** The app has no server-side pages and talks to the backend only through `src/lib/api.ts`, so it can be wrapped with [Capacitor](https://capacitorjs.com). Set `VITE_API_BASE` to your Worker address and add `capacitor://localhost,https://localhost` to `ALLOWED_ORIGINS`.
