@@ -1,0 +1,358 @@
+{
+  "$comment": "Ready-made phrases copied from the approved prototype. Every translation is a DRAFT until a native speaker checks it: change the review value to \"checked by <name>, <date>\" when done. See CONTRIBUTING.md.",
+  "version": 1,
+  "phrases": [
+    {
+      "id": "rm-pass",
+      "section": "checkin",
+      "title": "Passport and booking",
+      "en": "May I see your passport and booking, please?",
+      "t": {
+        "ru": "Покажите, пожалуйста, ваш паспорт и бронирование.",
+        "zh": "请出示您的护照和预订信息。",
+        "de": "Darf ich bitte Ihren Reisepass und Ihre Buchung sehen?",
+        "it": "Posso vedere il suo passaporto e la prenotazione, per favore?",
+        "ko": "여권과 예약 내역을 보여 주시겠어요?",
+        "fa": "لطفاً پاسپورت و تکت خود را نشان بدهید.",
+        "ps": "مهرباني وکړئ خپل پاسپورټ او ټکټ راوښایاست."
+      },
+      "builtIn": true,
+      "review": {
+        "ru": "draft: needs native-speaker check",
+        "zh": "draft: needs native-speaker check",
+        "de": "draft: needs native-speaker check",
+        "it": "draft: needs native-speaker check",
+        "ko": "draft: needs native-speaker check",
+        "fa": "draft: needs native-speaker check",
+        "ps": "draft: needs native-speaker check"
+      }
+    },
+    {
+      "id": "rm-scale",
+      "section": "checkin",
+      "title": "Bags on the scale",
+      "en": "Please place your bags on the scale.",
+      "t": {
+        "ru": "Пожалуйста, поставьте багаж на весы.",
+        "zh": "请把您的行李放到秤上。",
+        "de": "Bitte stellen Sie Ihr Gepäck auf die Waage.",
+        "it": "Per favore, metta i bagagli sulla bilancia.",
+        "ko": "짐을 저울 위에 올려 주세요.",
+        "fa": "لطفاً بکس‌های خود را روی ترازو بگذارید.",
+        "ps": "مهرباني وکړئ خپل بکسونه په تله کېږدئ."
+      },
+      "builtIn": true,
+      "review": {
+        "ru": "draft: needs native-speaker check",
+        "zh": "draft: needs native-speaker check",
+        "de": "draft: needs native-speaker check",
+        "it": "draft: needs native-speaker check",
+        "ko": "draft: needs native-speaker check",
+        "fa": "draft: needs native-speaker check",
+        "ps": "draft: needs native-speaker check"
+      }
+    },
+    {
+      "id": "rm-over",
+      "section": "checkin",
+      "title": "Overweight baggage",
+      "en": "Your baggage is {kg} kg over the limit. There is an extra charge.",
+      "t": {
+        "ru": "Ваш багаж превышает норму на {kg} кг. За перевес взимается дополнительная плата.",
+        "zh": "您的行李超重{kg}公斤，需要支付额外费用。",
+        "de": "Ihr Gepäck ist {kg} kg über dem Limit. Dafür fällt eine Zusatzgebühr an.",
+        "it": "Il suo bagaglio supera il limite di {kg} kg. C'è un costo aggiuntivo.",
+        "ko": "수하물이 허용 무게를 {kg}kg 초과했습니다. 추가 요금이 있습니다.",
+        "fa": "بار شما {kg} کیلوگرام بیشتر از حد مجاز است. باید پول اضافی بپردازید.",
+        "ps": "ستاسو بار له اجازه شوي حد څخه {kg} کیلوګرامه زیات دی. اضافي پیسې ورکول پکار دي."
+      },
+      "builtIn": true,
+      "review": {
+        "ru": "draft: needs native-speaker check",
+        "zh": "draft: needs native-speaker check",
+        "de": "draft: needs native-speaker check",
+        "it": "draft: needs native-speaker check",
+        "ko": "draft: needs native-speaker check",
+        "fa": "draft: needs native-speaker check",
+        "ps": "draft: needs native-speaker check"
+      }
+    },
+    {
+      "id": "rm-done",
+      "section": "checkin",
+      "title": "Checked in",
+      "en": "You are checked in. Your flight is {flight}. Please wait in the lounge.",
+      "t": {
+        "ru": "Регистрация завершена. Ваш рейс — {flight}. Пожалуйста, подождите в зале ожидания.",
+        "zh": "您已办好登机手续。您的航班是{flight}，请在候机室等候。",
+        "de": "Sie sind eingecheckt. Ihr Flug ist {flight}. Bitte warten Sie in der Lounge.",
+        "it": "Il check-in è completato. Il suo volo è il {flight}. Attenda in sala d'attesa, per favore.",
+        "ko": "체크인이 완료되었습니다. 고객님의 항공편은 {flight}입니다. 라운지에서 기다려 주세요.",
+        "fa": "چک‌این شما تمام شد. پرواز شما {flight} است. لطفاً در سالون انتظار منتظر باشید.",
+        "ps": "ستاسو چک‌ان بشپړ شو. ستاسو الوتنه {flight} ده. مهرباني وکړئ په انتظار خونه کې انتظار وباسئ."
+      },
+      "builtIn": true,
+      "review": {
+        "ru": "draft: needs native-speaker check",
+        "zh": "draft: needs native-speaker check",
+        "de": "draft: needs native-speaker check",
+        "it": "draft: needs native-speaker check",
+        "ko": "draft: needs native-speaker check",
+        "fa": "draft: needs native-speaker check",
+        "ps": "draft: needs native-speaker check"
+      }
+    },
+    {
+      "id": "rm-bump",
+      "section": "baggage",
+      "title": "Bags bumped to next aircraft",
+      "en": "Your {bags} bag(s) could not go on this flight. They will arrive on the next aircraft, flight {flight}.",
+      "t": {
+        "ru": "Ваш багаж ({bags} шт.) не поместился на этот рейс. Он прилетит следующим самолётом, рейсом {flight}.",
+        "zh": "您的{bags}件行李无法搭乘本次航班，将由下一班飞机{flight}运送。",
+        "de": "Ihr Gepäck ({bags} Stück) konnte nicht mit diesem Flug mitkommen. Es kommt mit der nächsten Maschine, Flug {flight}.",
+        "it": "Il suo bagaglio ({bags} colli) non è potuto partire con questo volo. Arriverà con il prossimo aereo, volo {flight}.",
+        "ko": "고객님의 수하물 {bags}개가 이번 항공편에 실리지 못했습니다. 다음 비행기 {flight}편으로 도착합니다.",
+        "fa": "{bags} بکس شما با این پرواز نرفت. با طیاره بعدی، پرواز {flight}، می‌رسد.",
+        "ps": "ستاسو {bags} بکسونه له دې الوتنې سره لاړل نشول. دوی به په راتلونکې الوتکه، الوتنه {flight}، راشي."
+      },
+      "builtIn": true,
+      "review": {
+        "ru": "draft: needs native-speaker check",
+        "zh": "draft: needs native-speaker check",
+        "de": "draft: needs native-speaker check",
+        "it": "draft: needs native-speaker check",
+        "ko": "draft: needs native-speaker check",
+        "fa": "draft: needs native-speaker check",
+        "ps": "draft: needs native-speaker check"
+      }
+    },
+    {
+      "id": "rm-resort",
+      "section": "baggage",
+      "title": "Bags delivered to resort",
+      "en": "Your bags will be delivered to your resort.",
+      "t": {
+        "ru": "Ваш багаж доставят в ваш отель.",
+        "zh": "您的行李将被送到您的度假村。",
+        "de": "Ihr Gepäck wird zu Ihrem Resort gebracht.",
+        "it": "Il suo bagaglio sarà consegnato al suo resort.",
+        "ko": "수하물은 리조트로 배달됩니다.",
+        "fa": "بکس‌های شما به هوتل‌تان رسانده می‌شود.",
+        "ps": "ستاسو بکسونه به ستاسو هوټل ته ورسول شي."
+      },
+      "builtIn": true,
+      "review": {
+        "ru": "draft: needs native-speaker check",
+        "zh": "draft: needs native-speaker check",
+        "de": "draft: needs native-speaker check",
+        "it": "draft: needs native-speaker check",
+        "ko": "draft: needs native-speaker check",
+        "fa": "draft: needs native-speaker check",
+        "ps": "draft: needs native-speaker check"
+      }
+    },
+    {
+      "id": "rm-lost",
+      "section": "baggage",
+      "title": "Missing bag",
+      "en": "Please describe your bag. We will find it and contact you.",
+      "t": {
+        "ru": "Пожалуйста, опишите вашу сумку. Мы найдём её и свяжемся с вами.",
+        "zh": "请描述一下您的行李。我们会找到它并联系您。",
+        "de": "Bitte beschreiben Sie Ihre Tasche. Wir finden sie und melden uns bei Ihnen.",
+        "it": "Per favore, descriva la sua borsa. La troveremo e la contatteremo.",
+        "ko": "가방의 모양을 설명해 주세요. 찾아서 연락드리겠습니다.",
+        "fa": "لطفاً بکس خود را توصیف کنید. ما آن را پیدا کرده و با شما تماس می‌گیریم.",
+        "ps": "مهرباني وکړئ خپل بکس تشریح کړئ. موږ به یې پیدا کړو او له تاسو سره به اړیکه ونیسو."
+      },
+      "builtIn": true,
+      "review": {
+        "ru": "draft: needs native-speaker check",
+        "zh": "draft: needs native-speaker check",
+        "de": "draft: needs native-speaker check",
+        "it": "draft: needs native-speaker check",
+        "ko": "draft: needs native-speaker check",
+        "fa": "draft: needs native-speaker check",
+        "ps": "draft: needs native-speaker check"
+      }
+    },
+    {
+      "id": "rm-delay",
+      "section": "gate",
+      "title": "Flight delayed",
+      "en": "Your flight {flight} is delayed. New departure time: {time}.",
+      "t": {
+        "ru": "Ваш рейс {flight} задерживается. Новое время вылета: {time}.",
+        "zh": "您的航班{flight}延误了。新的起飞时间：{time}。",
+        "de": "Ihr Flug {flight} hat Verspätung. Neue Abflugzeit: {time}.",
+        "it": "Il suo volo {flight} è in ritardo. Nuovo orario di partenza: {time}.",
+        "ko": "{flight}편이 지연되었습니다. 새 출발 시간은 {time}입니다.",
+        "fa": "پرواز {flight} شما تأخیر دارد. وقت جدید پرواز: {time}.",
+        "ps": "ستاسو الوتنه {flight} ځنډول شوې ده. د الوتنې نوی وخت: {time}."
+      },
+      "builtIn": true,
+      "review": {
+        "ru": "draft: needs native-speaker check",
+        "zh": "draft: needs native-speaker check",
+        "de": "draft: needs native-speaker check",
+        "it": "draft: needs native-speaker check",
+        "ko": "draft: needs native-speaker check",
+        "fa": "draft: needs native-speaker check",
+        "ps": "draft: needs native-speaker check"
+      }
+    },
+    {
+      "id": "rm-wx",
+      "section": "gate",
+      "title": "Weather hold",
+      "en": "Flights are on hold because of the weather. We will update you soon.",
+      "t": {
+        "ru": "Из-за погоды вылеты временно приостановлены. Мы скоро сообщим новости.",
+        "zh": "由于天气原因，航班暂停起飞。我们会尽快通知您。",
+        "de": "Wegen des Wetters sind die Flüge vorübergehend gestoppt. Wir informieren Sie bald.",
+        "it": "I voli sono sospesi a causa del meteo. La aggiorneremo presto.",
+        "ko": "기상 악화로 운항이 잠시 중단되었습니다. 곧 다시 안내해 드리겠습니다.",
+        "fa": "به دلیل وضع هوا پروازها فعلاً متوقف است. به زودی به شما خبر می‌دهیم.",
+        "ps": "د هوا د حالت له امله الوتنې لنډمهاله ودرول شوې دي. ژر به تاسو ته خبر درکړو."
+      },
+      "builtIn": true,
+      "review": {
+        "ru": "draft: needs native-speaker check",
+        "zh": "draft: needs native-speaker check",
+        "de": "draft: needs native-speaker check",
+        "it": "draft: needs native-speaker check",
+        "ko": "draft: needs native-speaker check",
+        "fa": "draft: needs native-speaker check",
+        "ps": "draft: needs native-speaker check"
+      }
+    },
+    {
+      "id": "rm-board",
+      "section": "gate",
+      "title": "Boarding now",
+      "en": "Flight {flight} is now boarding. Please follow me.",
+      "t": {
+        "ru": "Начинается посадка на рейс {flight}. Пожалуйста, следуйте за мной.",
+        "zh": "航班{flight}现在开始登机，请跟我来。",
+        "de": "Flug {flight} ist jetzt zum Einsteigen bereit. Bitte folgen Sie mir.",
+        "it": "L'imbarco del volo {flight} è iniziato. Mi segua, per favore.",
+        "ko": "{flight}편 탑승을 시작합니다. 저를 따라오세요.",
+        "fa": "سوار شدن به پرواز {flight} شروع شده است. لطفاً دنبال من بیایید.",
+        "ps": "الوتنې {flight} ته سپرېدل پیل شوي دي. مهرباني وکړئ زما پسې راشئ."
+      },
+      "builtIn": true,
+      "review": {
+        "ru": "draft: needs native-speaker check",
+        "zh": "draft: needs native-speaker check",
+        "de": "draft: needs native-speaker check",
+        "it": "draft: needs native-speaker check",
+        "ko": "draft: needs native-speaker check",
+        "fa": "draft: needs native-speaker check",
+        "ps": "draft: needs native-speaker check"
+      }
+    },
+    {
+      "id": "rm-wait",
+      "section": "gate",
+      "title": "Wait here",
+      "en": "Please wait here. We will call you.",
+      "t": {
+        "ru": "Пожалуйста, подождите здесь. Мы вас позовём.",
+        "zh": "请在这里等候，我们会叫您。",
+        "de": "Bitte warten Sie hier. Wir rufen Sie auf.",
+        "it": "Per favore, aspetti qui. La chiameremo.",
+        "ko": "여기서 기다려 주세요. 불러 드리겠습니다.",
+        "fa": "لطفاً اینجا منتظر باشید. شما را صدا می‌کنیم.",
+        "ps": "مهرباني وکړئ دلته انتظار وباسئ. موږ به تاسو را وبولو."
+      },
+      "builtIn": true,
+      "review": {
+        "ru": "draft: needs native-speaker check",
+        "zh": "draft: needs native-speaker check",
+        "de": "draft: needs native-speaker check",
+        "it": "draft: needs native-speaker check",
+        "ko": "draft: needs native-speaker check",
+        "fa": "draft: needs native-speaker check",
+        "ps": "draft: needs native-speaker check"
+      }
+    },
+    {
+      "id": "rm-med",
+      "section": "help",
+      "title": "Medical help",
+      "en": "Do you need medical help?",
+      "t": {
+        "ru": "Вам нужна медицинская помощь?",
+        "zh": "您需要医疗帮助吗？",
+        "de": "Brauchen Sie medizinische Hilfe?",
+        "it": "Ha bisogno di assistenza medica?",
+        "ko": "의료 도움이 필요하세요?",
+        "fa": "آیا به کمک طبی نیاز دارید؟",
+        "ps": "ایا تاسو طبي مرستې ته اړتیا لرئ؟"
+      },
+      "builtIn": true,
+      "review": {
+        "ru": "draft: needs native-speaker check",
+        "zh": "draft: needs native-speaker check",
+        "de": "draft: needs native-speaker check",
+        "it": "draft: needs native-speaker check",
+        "ko": "draft: needs native-speaker check",
+        "fa": "draft: needs native-speaker check",
+        "ps": "draft: needs native-speaker check"
+      }
+    },
+    {
+      "id": "rm-und",
+      "section": "help",
+      "title": "Do you understand?",
+      "en": "Do you understand? Yes or no?",
+      "t": {
+        "ru": "Вы понимаете? Да или нет?",
+        "zh": "您听懂了吗？是还是不是？",
+        "de": "Verstehen Sie? Ja oder nein?",
+        "it": "Ha capito? Sì o no?",
+        "ko": "이해하셨나요? 예 또는 아니요로 답해 주세요.",
+        "fa": "آیا فهمیدید؟ بلی یا نخیر؟",
+        "ps": "ایا پوه شوئ؟ هو که نه؟"
+      },
+      "builtIn": true,
+      "review": {
+        "ru": "draft: needs native-speaker check",
+        "zh": "draft: needs native-speaker check",
+        "de": "draft: needs native-speaker check",
+        "it": "draft: needs native-speaker check",
+        "ko": "draft: needs native-speaker check",
+        "fa": "draft: needs native-speaker check",
+        "ps": "draft: needs native-speaker check"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "ex-m1",
+      "section": "gate",
+      "title": "Seaplane departure time",
+      "en": "Your seaplane to {city} leaves at {time}. Please be at the gate 15 minutes before.",
+      "t": {
+        "ru": "Ваш гидросамолёт в {city} вылетает в {time}. Пожалуйста, будьте у выхода за 15 минут до вылета.",
+        "zh": "您前往{city}的水上飞机将于{time}起飞。请提前15分钟到登机口。",
+        "de": "Ihr Wasserflugzeug nach {city} startet um {time}. Bitte seien Sie 15 Minuten vorher am Gate.",
+        "it": "Il suo idrovolante per {city} parte alle {time}. Si trovi al gate 15 minuti prima, per favore.",
+        "ko": "{city}행 수상비행기는 {time}에 출발합니다. 15분 전까지 탑승구에 와 주세요.",
+        "fa": "سی‌پلین شما به {city} ساعت {time} حرکت می‌کند. لطفاً ۱۵ دقیقه پیش از آن کنار دروازه باشید.",
+        "ps": "ستاسو سمندري الوتکه {city} ته په {time} بجو الوځي. مهرباني وکړئ ۱۵ دقیقې مخکې دروازې ته راشئ."
+      },
+      "builtIn": false,
+      "review": {
+        "ru": "draft: needs native-speaker check",
+        "zh": "draft: needs native-speaker check",
+        "de": "draft: needs native-speaker check",
+        "it": "draft: needs native-speaker check",
+        "ko": "draft: needs native-speaker check",
+        "fa": "draft: needs native-speaker check",
+        "ps": "draft: needs native-speaker check"
+      }
+    }
+  ]
+}

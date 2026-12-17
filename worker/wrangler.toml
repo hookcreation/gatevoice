@@ -1,0 +1,37 @@
+# GateVoice: one Cloudflare Worker serves the app (../dist) and the /api backend.
+# Free plan is enough for a small team. See README "Deploy".
+name = "gatevoice"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "../dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
+
+[vars]
+# Region of your Azure AI Speech resource, e.g. "westeurope" or "centralindia".
+AZURE_SPEECH_REGION = ""
+# Leave empty to use the default (claude-opus-5-5).
+CLAUDE_MODEL = ""
+# Extra origins allowed to call the API (comma separated), e.g. a Capacitor app:
+# "capacitor://localhost,https://localhost". The app itself is same-origin and needs nothing here.
+ALLOWED_ORIGINS = ""
+
+# Per-device and per-IP rate limits (Cloudflare Rate Limiting bindings).
+# namespace_id is any number unique within your Cloudflare account.
+[[ratelimits]]
+name = "DEVICE_LIMITER"
+namespace_id = "7301"
+simple = { limit = 20, period = 60 }
+
+[[ratelimits]]
+name = "IP_LIMITER"
+namespace_id = "7302"
+simple = { limit = 60, period = 60 }
+
+# Secrets — never put them in this file:
+#   npx wrangler secret put ANTHROPIC_API_KEY
+#   npx wrangler secret put AZURE_SPEECH_KEY

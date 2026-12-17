@@ -1,0 +1,23 @@
+{
+  "$comment": "To add a language, add ONE entry to `passenger`. Fields: code (short id used in templates), native (name in its own script), english, bcp47 (phone voice / speech recognition locale), rtl, yes, no (Show passenger buttons), azureVoice and azureLocale (cloud speech fallback). Then run the app: existing templates show 'not translated yet' for it until you tap Translate again or edit by hand.",
+  "staff": {
+    "code": "en",
+    "native": "English",
+    "english": "English",
+    "bcp47": "en-GB",
+    "rtl": false,
+    "yes": "Yes",
+    "no": "No",
+    "azureVoice": "en-GB-SoniaNeural",
+    "azureLocale": "en-GB"
+  },
+  "passenger": [
+    { "code": "ru", "native": "Русский", "english": "Russian", "bcp47": "ru-RU", "rtl": false, "yes": "Да", "no": "Нет", "azureVoice": "ru-RU-SvetlanaNeural", "azureLocale": "ru-RU" },
+    { "code": "zh", "native": "中文", "english": "Chinese (Simplified)", "bcp47": "zh-CN", "rtl": false, "yes": "是", "no": "不是", "azureVoice": "zh-CN-XiaoxiaoNeural", "azureLocale": "zh-CN" },
+    { "code": "de", "native": "Deutsch", "english": "German", "bcp47": "de-DE", "rtl": false, "yes": "Ja", "no": "Nein", "azureVoice": "de-DE-KatjaNeural", "azureLocale": "de-DE" },
+    { "code": "it", "native": "Italiano", "english": "Italian", "bcp47": "it-IT", "rtl": false, "yes": "Sì", "no": "No", "azureVoice": "it-IT-ElsaNeural", "azureLocale": "it-IT" },
+    { "code": "ko", "native": "한국어", "english": "Korean", "bcp47": "ko-KR", "rtl": false, "yes": "예", "no": "아니요", "azureVoice": "ko-KR-SunHiNeural", "azureLocale": "ko-KR" },
+    { "code": "fa", "native": "دری", "english": "Dari", "bcp47": "fa-AF", "rtl": true, "yes": "بلی", "no": "نخیر", "azureVoice": "fa-IR-DilaraNeural", "azureLocale": "fa-IR" },
+    { "code": "ps", "native": "پښتو", "english": "Pashto", "bcp47": "ps-AF", "rtl": true, "yes": "هو", "no": "نه", "azureVoice": "ps-AF-LatifaNeural", "azureLocale": "ps-AF" }
+  ]
+}

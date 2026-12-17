@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GateVoice prototype</title>
+<meta name="claude:search" content="A phone-first prototype of a translator app for airport ground staff. Staff pick the passenger's language, tap a ready-made aviation phrase such as a baggage or delay message, fill in the flight number, time or bag count, and the phone speaks it or shows it in big text. It also has a live talk mode that translates speech after a short pause, and lets staff create, edit, delete, save and share any phrase template. Looks like a clean airline app with a deep lagoon-teal header and coral buttons.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1a1f);--ink:light-dark(#0f2229,#e6f1f3);--mut:light-dark(#4f6970,#9db5bb);--band:light-dark(#0a5c6b,#0d3c46);--bandink:#f2fbfc;--acc:#ff5a3c;--accink:#fff;--card:light-dark(#f1f7f8,#11262d);--line:light-dark(#d5e4e7,#22414a);--soft:light-dark(#e2f1f3,#163640)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible",system-ui,"Noto Sans","Noto Sans Arabic",sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 16px;background:var(--soft);font-weight:700;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.pri{background:var(--acc);color:var(--accink)}
+button svg{width:20px;height:20px;flex:none}
+header{background:var(--band);color:var(--bandink);padding:18px 16px 0}
+.wrap{max-width:760px;margin:0 auto}
+h1{font-size:34px;line-height:1.05;margin:0 0 4px}
+.tag{margin:0 0 16px;opacity:.85}
+.lbl{font-size:14px;opacity:.8;margin:0 0 6px}
+.langs{display:flex;gap:8px;overflow-x:auto;padding-bottom:16px;scroll-snap-type:x mandatory}
+.langs button{flex:none;scroll-snap-align:start;background:rgba(255,255,255,.12);color:var(--bandink);font-size:18px;min-height:52px;padding:0 18px;border:2px solid transparent}
+.langs button small{font-size:13px;font-weight:400;opacity:.8}
+.langs button[aria-pressed=true]{background:#fff;color:#0a5c6b;border-color:var(--acc)}
+nav{display:flex;gap:4px}
+nav button{flex:1;font-size:15px;padding:0 6px;background:transparent;color:var(--bandink);border-radius:12px 12px 0 0;opacity:.8}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+main{padding:16px 16px 96px}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.cats button{min-height:40px;font-weight:400;border:1px solid var(--line);background:transparent}
+.cats button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px}
+.card h3{margin:0 0 6px;font-size:14px;color:var(--mut);font-weight:700}
+.en{margin:0 0 10px;font-size:17px;line-height:1.9}
+.blank{width:7.5em;font-size:16px;padding:4px 8px;border:2px solid var(--acc);border-radius:8px;background:var(--bg)}
+.tx{margin:0 0 12px;font-size:21px;line-height:1.45;font-weight:700;padding:10px 12px;background:var(--bg);border-radius:10px;border-left:4px solid var(--band)}
+.tx[dir=rtl]{border-left:0;border-right:4px solid var(--band)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>button{flex:1 1 140px}
+.note{font-size:13px;color:var(--mut);margin:4px 0 14px}
+.empty{color:var(--mut);padding:20px 0}
+.dir{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card);padding:6px;border-radius:14px;margin-bottom:18px}
+.dir button{background:transparent;font-weight:400}
+.dir button[aria-pressed=true]{background:var(--band);color:var(--bandink);font-weight:700}
+.mic{display:grid;justify-items:center;gap:10px;margin:8px 0 22px;text-align:center}
+#mic{width:120px;height:120px;border-radius:50%;background:var(--acc);color:#fff}
+#mic svg{width:48px;height:48px}
+#mic.on{animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,90,60,.55)}100%{box-shadow:0 0 0 26px rgba(255,90,60,0)}}
+@media(prefers-reduced-motion:reduce){#mic.on{animation:none;outline:6px solid rgba(255,90,60,.4)}}
+#live{min-height:1.5em;font-size:18px;font-weight:700}
+#status{color:var(--mut);font-size:14px}
+.typed{display:flex;gap:8px;margin-bottom:20px}
+textarea,input[type=text],select{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+textarea{resize:vertical;min-height:52px}
+.turn{border-bottom:1px solid var(--line);padding:12px 0}
+.turn .src{color:var(--mut);margin:0 0 4px}
+.turn .out{font-size:20px;font-weight:700;margin:0 0 6px}
+.turn button{min-height:36px;font-size:14px}
+h2{font-size:22px;margin:6px 0 8px}
+.form{display:grid;gap:10px;margin-bottom:26px}
+.form label{font-weight:700;font-size:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{min-height:36px;font-size:14px;font-weight:400;border:1px dashed var(--acc);background:transparent}
+.mine .tr{font-size:15px;margin:10px 0 2px}
+.back{font-size:14px;color:var(--mut);margin:0 0 4px;padding-left:10px;border-left:3px solid var(--acc)}
+#show{position:fixed;inset:0;background:var(--band);color:#fff;display:none;flex-direction:column;padding:24px 20px;z-index:20;overflow:auto}
+#show.open{display:flex}
+#show .big{font-size:clamp(28px,7vw,48px);line-height:1.25;font-weight:700;margin:auto 0 16px}
+#show .small{opacity:.75;margin:0 0 24px}
+#show .yn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+#show .yn button{min-height:76px;font-size:28px;background:#fff;color:#0a5c6b}
+#show .row button{background:rgba(255,255,255,.15);color:#fff}
+.tools{margin-top:8px}
+.tools button{min-height:40px;font-size:14px;font-weight:400;background:transparent;border:1px solid var(--line)}
+button.danger{background:#c62828;color:#fff;border-color:#c62828;font-weight:700}
+#ed{position:fixed;inset:0;background:var(--bg);z-index:25;overflow:auto;display:none;padding:16px}
+#ed.open{display:block}
+#ed .edin{max-width:760px;margin:0 auto 40px;display:grid;gap:10px}
+#ed label{font-weight:700;font-size:14px;display:grid;gap:4px}
+#ed .lt{min-height:64px}
+#ed .row:last-child{position:sticky;bottom:0;background:var(--bg);padding:8px 0}
+#ed input,#ed textarea,#ed select{font-weight:400}
+#toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;max-width:calc(100% - 32px);display:none;z-index:30;font-size:15px}
+#toast.on{display:block}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <h1>GateVoice</h1>
+  <p class="tag">Speak to every passenger in their own language</p>
+  <p class="lbl">Passenger's language</p>
+  <div class="langs" id="langs" role="group" aria-label="Passenger language"></div>
+  <nav role="tablist">
+   <button role="tab" data-tab="phr" aria-selected="true">Phrases</button>
+   <button role="tab" data-tab="talk" aria-selected="false">Live talk</button>
+   <button role="tab" data-tab="make" aria-selected="false">My templates</button>
+  </nav>
+ </div>
+</header>
+
+<main class="wrap">
+ <section id="phr">
+  <div class="cats" id="cats"></div>
+  <p class="note">Prototype. Ready-made translations are drafts to be checked by native speakers before real use.</p>
+  <div id="list"></div>
+ </section>
+
+ <section id="talk" hidden>
+  <div class="dir" role="group" aria-label="Who is speaking">
+   <button data-dir="out" aria-pressed="true">I speak English</button>
+   <button data-dir="in" aria-pressed="false" id="dirIn">Passenger speaks</button>
+  </div>
+  <div class="mic">
+   <button id="mic" aria-label="Tap and speak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+   <div id="live"></div>
+   <div id="status">Tap, speak one sentence, then pause. After 2 seconds of silence it translates and speaks.</div>
+  </div>
+  <div class="typed">
+   <textarea id="typed" rows="2" placeholder="Or type what you want to say"></textarea>
+   <button class="pri" id="typedGo">Translate</button>
+  </div>
+  <div id="log"></div>
+ </section>
+
+ <section id="make" hidden>
+  <h2>Create a template</h2>
+  <p class="note">Write it once in English. Put changing details in curly brackets, like {flight} or {bags}. It is translated into all 7 languages and saved on this phone.</p>
+  <div class="form">
+   <label for="mTitle">Short name</label>
+   <input type="text" id="mTitle" placeholder="Bags on next seaplane">
+   <label for="mCat">Section</label>
+   <select id="mCat"><option>Check-in</option><option>Baggage</option><option>Gate</option><option>Help</option></select>
+   <label for="mText">Phrase in English</label>
+   <textarea id="mText" rows="3" placeholder="Your {bags} bags will arrive on flight {flight} at {time}."></textarea>
+   <div class="chips" id="chips"></div>
+   <button class="pri" id="mSave">Translate and save</button>
+   <div id="mMsg" class="note"></div>
+  </div>
+  <h2>Saved templates</h2>
+  <div id="mine"></div>
+  <h2>Ready-made phrases</h2>
+  <p class="note">Edited or deleted a ready-made phrase by mistake? This brings all of them back as they were. Your own templates are kept.</p>
+  <div class="form"><button id="restore">Restore ready-made phrases</button></div>
+  <h2>Share with your team</h2>
+  <p class="note">Copy your templates as a pack and send it to colleagues. They paste it below to import.</p>
+  <div class="form">
+   <button id="copyPack">Copy my template pack</button>
+   <textarea id="pack" rows="3" placeholder="Paste a template pack here"></textarea>
+   <button id="importPack">Import pack</button>
+  </div>
+ </section>
+</main>
+
+<div id="show" role="dialog" aria-modal="true" aria-label="Message for passenger">
+ <p class="big" id="sBig"></p>
+ <p class="small" id="sSmall"></p>
+ <div class="yn"><button id="sYes"></button><button id="sNo"></button></div>
+ <div class="row"><button id="sSpeak">Speak again</button><button id="sClose">Close</button></div>
+</div>
+<div id="ed" role="dialog" aria-modal="true" aria-labelledby="edH">
+ <div class="edin">
+  <h2 id="edH">Edit template</h2>
+  <label>Short name<input type="text" id="eTitle"></label>
+  <label>Section<select id="eCat"><option>Check-in</option><option>Baggage</option><option>Gate</option><option>Help</option></select></label>
+  <label>Phrase in English<textarea id="eEn" rows="3"></textarea></label>
+  <p class="note">You can change any translation by hand, or tap Translate again to redo all 7 from the English.</p>
+  <div id="eLangs" style="display:grid;gap:10px"></div>
+  <p class="note" id="eMsg"></p>
+  <div class="row"><button id="eRedo">Translate again from English</button><button id="eCheck">Check meaning</button></div>
+  <div class="row"><button class="pri" id="eSave">Save changes</button><button id="eCancel">Cancel</button></div>
+ </div>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const LANGS=[
+ {c:'ru',n:'Русский',e:'Russian',v:'ru-RU',yes:'Да',no:'Нет'},
+ {c:'zh',n:'中文',e:'Chinese',v:'zh-CN',yes:'是',no:'不是'},
+ {c:'de',n:'Deutsch',e:'German',v:'de-DE',yes:'Ja',no:'Nein'},
+ {c:'it',n:'Italiano',e:'Italian',v:'it-IT',yes:'Sì',no:'No'},
+ {c:'ko',n:'한국어',e:'Korean',v:'ko-KR',yes:'예',no:'아니요'},
+ {c:'fa',n:'دری',e:'Dari',v:'fa-AF',rtl:1,yes:'بلی',no:'نخیر'},
+ {c:'ps',n:'پښتو',e:'Pashto',v:'ps-AF',rtl:1,yes:'هو',no:'نه'}
+];
+const EN={c:'en',e:'English',v:'en-GB'};
+const FIELDS={flight:'Flight no.',time:'Time',bags:'No. of bags',kg:'Extra kg',city:'Island / resort',gate:'Gate'};
+const CATS=['Check-in','Baggage','Gate','Help','Mine'];
+const BUILT=[
+ {id:'pass',cat:'Check-in',title:'Passport and booking',en:'May I see your passport and booking, please?',t:{ru:'Покажите, пожалуйста, ваш паспорт и бронирование.',zh:'请出示您的护照和预订信息。',de:'Darf ich bitte Ihren Reisepass und Ihre Buchung sehen?',it:'Posso vedere il suo passaporto e la prenotazione, per favore?',ko:'여권과 예약 내역을 보여 주시겠어요?',fa:'لطفاً پاسپورت و تکت خود را نشان بدهید.',ps:'مهرباني وکړئ خپل پاسپورټ او ټکټ راوښایاست.'}},
+ {id:'scale',cat:'Check-in',title:'Bags on the scale',en:'Please place your bags on the scale.',t:{ru:'Пожалуйста, поставьте багаж на весы.',zh:'请把您的行李放到秤上。',de:'Bitte stellen Sie Ihr Gepäck auf die Waage.',it:'Per favore, metta i bagagli sulla bilancia.',ko:'짐을 저울 위에 올려 주세요.',fa:'لطفاً بکس‌های خود را روی ترازو بگذارید.',ps:'مهرباني وکړئ خپل بکسونه په تله کېږدئ.'}},
+ {id:'over',cat:'Check-in',title:'Overweight baggage',en:'Your baggage is {kg} kg over the limit. There is an extra charge.',t:{ru:'Ваш багаж превышает норму на {kg} кг. За перевес взимается дополнительная плата.',zh:'您的行李超重{kg}公斤，需要支付额外费用。',de:'Ihr Gepäck ist {kg} kg über dem Limit. Dafür fällt eine Zusatzgebühr an.',it:'Il suo bagaglio supera il limite di {kg} kg. C\'è un costo aggiuntivo.',ko:'수하물이 허용 무게를 {kg}kg 초과했습니다. 추가 요금이 있습니다.',fa:'بار شما {kg} کیلوگرام بیشتر از حد مجاز است. باید پول اضافی بپردازید.',ps:'ستاسو بار له اجازه شوي حد څخه {kg} کیلوګرامه زیات دی. اضافي پیسې ورکول پکار دي.'}},
+ {id:'done',cat:'Check-in',title:'Checked in',en:'You are checked in. Your flight is {flight}. Please wait in the lounge.',t:{ru:'Регистрация завершена. Ваш рейс — {flight}. Пожалуйста, подождите в зале ожидания.',zh:'您已办好登机手续。您的航班是{flight}，请在候机室等候。',de:'Sie sind eingecheckt. Ihr Flug ist {flight}. Bitte warten Sie in der Lounge.',it:'Il check-in è completato. Il suo volo è il {flight}. Attenda in sala d\'attesa, per favore.',ko:'체크인이 완료되었습니다. 고객님의 항공편은 {flight}입니다. 라운지에서 기다려 주세요.',fa:'چک‌این شما تمام شد. پرواز شما {flight} است. لطفاً در سالون انتظار منتظر باشید.',ps:'ستاسو چک‌ان بشپړ شو. ستاسو الوتنه {flight} ده. مهرباني وکړئ په انتظار خونه کې انتظار وباسئ.'}},
+ {id:'bump',cat:'Baggage',title:'Bags bumped to next aircraft',en:'Your {bags} bag(s) could not go on this flight. They will arrive on the next aircraft, flight {flight}.',t:{ru:'Ваш багаж ({bags} шт.) не поместился на этот рейс. Он прилетит следующим самолётом, рейсом {flight}.',zh:'您的{bags}件行李无法搭乘本次航班，将由下一班飞机{flight}运送。',de:'Ihr Gepäck ({bags} Stück) konnte nicht mit diesem Flug mitkommen. Es kommt mit der nächsten Maschine, Flug {flight}.',it:'Il suo bagaglio ({bags} colli) non è potuto partire con questo volo. Arriverà con il prossimo aereo, volo {flight}.',ko:'고객님의 수하물 {bags}개가 이번 항공편에 실리지 못했습니다. 다음 비행기 {flight}편으로 도착합니다.',fa:'{bags} بکس شما با این پرواز نرفت. با طیاره بعدی، پرواز {flight}، می‌رسد.',ps:'ستاسو {bags} بکسونه له دې الوتنې سره لاړل نشول. دوی به په راتلونکې الوتکه، الوتنه {flight}، راشي.'}},
+ {id:'resort',cat:'Baggage',title:'Bags delivered to resort',en:'Your bags will be delivered to your resort.',t:{ru:'Ваш багаж доставят в ваш отель.',zh:'您的行李将被送到您的度假村。',de:'Ihr Gepäck wird zu Ihrem Resort gebracht.',it:'Il suo bagaglio sarà consegnato al suo resort.',ko:'수하물은 리조트로 배달됩니다.',fa:'بکس‌های شما به هوتل‌تان رسانده می‌شود.',ps:'ستاسو بکسونه به ستاسو هوټل ته ورسول شي.'}},
+ {id:'lost',cat:'Baggage',title:'Missing bag',en:'Please describe your bag. We will find it and contact you.',t:{ru:'Пожалуйста, опишите вашу сумку. Мы найдём её и свяжемся с вами.',zh:'请描述一下您的行李。我们会找到它并联系您。',de:'Bitte beschreiben Sie Ihre Tasche. Wir finden sie und melden uns bei Ihnen.',it:'Per favore, descriva la sua borsa. La troveremo e la contatteremo.',ko:'가방의 모양을 설명해 주세요. 찾아서 연락드리겠습니다.',fa:'لطفاً بکس خود را توصیف کنید. ما آن را پیدا کرده و با شما تماس می‌گیریم.',ps:'مهرباني وکړئ خپل بکس تشریح کړئ. موږ به یې پیدا کړو او له تاسو سره به اړیکه ونیسو.'}},
+ {id:'delay',cat:'Gate',title:'Flight delayed',en:'Your flight {flight} is delayed. New departure time: {time}.',t:{ru:'Ваш рейс {flight} задерживается. Новое время вылета: {time}.',zh:'您的航班{flight}延误了。新的起飞时间：{time}。',de:'Ihr Flug {flight} hat Verspätung. Neue Abflugzeit: {time}.',it:'Il suo volo {flight} è in ritardo. Nuovo orario di partenza: {time}.',ko:'{flight}편이 지연되었습니다. 새 출발 시간은 {time}입니다.',fa:'پرواز {flight} شما تأخیر دارد. وقت جدید پرواز: {time}.',ps:'ستاسو الوتنه {flight} ځنډول شوې ده. د الوتنې نوی وخت: {time}.'}},
+ {id:'wx',cat:'Gate',title:'Weather hold',en:'Flights are on hold because of the weather. We will update you soon.',t:{ru:'Из-за погоды вылеты временно приостановлены. Мы скоро сообщим новости.',zh:'由于天气原因，航班暂停起飞。我们会尽快通知您。',de:'Wegen des Wetters sind die Flüge vorübergehend gestoppt. Wir informieren Sie bald.',it:'I voli sono sospesi a causa del meteo. La aggiorneremo presto.',ko:'기상 악화로 운항이 잠시 중단되었습니다. 곧 다시 안내해 드리겠습니다.',fa:'به دلیل وضع هوا پروازها فعلاً متوقف است. به زودی به شما خبر می‌دهیم.',ps:'د هوا د حالت له امله الوتنې لنډمهاله ودرول شوې دي. ژر به تاسو ته خبر درکړو.'}},
+ {id:'board',cat:'Gate',title:'Boarding now',en:'Flight {flight} is now boarding. Please follow me.',t:{ru:'Начинается посадка на рейс {flight}. Пожалуйста, следуйте за мной.',zh:'航班{flight}现在开始登机，请跟我来。',de:'Flug {flight} ist jetzt zum Einsteigen bereit. Bitte folgen Sie mir.',it:'L\'imbarco del volo {flight} è iniziato. Mi segua, per favore.',ko:'{flight}편 탑승을 시작합니다. 저를 따라오세요.',fa:'سوار شدن به پرواز {flight} شروع شده است. لطفاً دنبال من بیایید.',ps:'الوتنې {flight} ته سپرېدل پیل شوي دي. مهرباني وکړئ زما پسې راشئ.'}},
+ {id:'wait',cat:'Gate',title:'Wait here',en:'Please wait here. We will call you.',t:{ru:'Пожалуйста, подождите здесь. Мы вас позовём.',zh:'请在这里等候，我们会叫您。',de:'Bitte warten Sie hier. Wir rufen Sie auf.',it:'Per favore, aspetti qui. La chiameremo.',ko:'여기서 기다려 주세요. 불러 드리겠습니다.',fa:'لطفاً اینجا منتظر باشید. شما را صدا می‌کنیم.',ps:'مهرباني وکړئ دلته انتظار وباسئ. موږ به تاسو را وبولو.'}},
+ {id:'med',cat:'Help',title:'Medical help',en:'Do you need medical help?',t:{ru:'Вам нужна медицинская помощь?',zh:'您需要医疗帮助吗？',de:'Brauchen Sie medizinische Hilfe?',it:'Ha bisogno di assistenza medica?',ko:'의료 도움이 필요하세요?',fa:'آیا به کمک طبی نیاز دارید؟',ps:'ایا تاسو طبي مرستې ته اړتیا لرئ؟'}},
+ {id:'und',cat:'Help',title:'Do you understand?',en:'Do you understand? Yes or no?',t:{ru:'Вы понимаете? Да или нет?',zh:'您听懂了吗？是还是不是？',de:'Verstehen Sie? Ja oder nein?',it:'Ha capito? Sì o no?',ko:'이해하셨나요? 예 또는 아니요로 답해 주세요.',fa:'آیا فهمیدید؟ بلی یا نخیر؟',ps:'ایا پوه شوئ؟ هو که نه؟'}}
+];
+const SEED=[{id:'m1',cat:'Gate',title:'Seaplane departure time',en:'Your seaplane to {city} leaves at {time}. Please be at the gate 15 minutes before.',t:{ru:'Ваш гидросамолёт в {city} вылетает в {time}. Пожалуйста, будьте у выхода за 15 минут до вылета.',zh:'您前往{city}的水上飞机将于{time}起飞。请提前15分钟到登机口。',de:'Ihr Wasserflugzeug nach {city} startet um {time}. Bitte seien Sie 15 Minuten vorher am Gate.',it:'Il suo idrovolante per {city} parte alle {time}. Si trovi al gate 15 minuti prima, per favore.',ko:'{city}행 수상비행기는 {time}에 출발합니다. 15분 전까지 탑승구에 와 주세요.',fa:'سی‌پلین شما به {city} ساعت {time} حرکت می‌کند. لطفاً ۱۵ دقیقه پیش از آن کنار دروازه باشید.',ps:'ستاسو سمندري الوتکه {city} ته په {time} بجو الوځي. مهرباني وکړئ ۱۵ دقیقې مخکې دروازې ته راشئ.'}}];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+let lang=load('gv.lang','ru'),cat='Check-in',dir='out';
+let mine=load('gv.mine',SEED);
+let base=load('gv.base',null)||JSON.parse(JSON.stringify(BUILT));
+const vals=load('gv.vals',{});
+let S=null,T=null,D=null;
+const L=()=>LANGS.find(l=>l.c===lang)||LANGS[0];
+const all=()=>base.concat(mine.map(m=>({...m,cat:'Mine',sec:m.cat})));
+const keys=s=>[...new Set([...s.matchAll(/\{(\w+)\}/g)].map(m=>m[1]))];
+const fill=(s,v,blank)=>s.replace(/\{(\w+)\}/g,(m,k)=>(v&&v[k])||blank);
+
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),3200)}
+
+function voiceFor(l){if(!window.speechSynthesis)return null;const vs=speechSynthesis.getVoices();const v=l.v.toLowerCase();return vs.find(x=>x.lang.replace('_','-').toLowerCase()===v)||vs.find(x=>x.lang.toLowerCase().startsWith(l.c))}
+async function say(text,l){
+ const v=voiceFor(l);
+ if(v){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=.92;return new Promise(r=>{u.onend=u.onerror=r;speechSynthesis.speak(u)})}
+ if(T){try{await T.speak(text,{language:l.c,rate:.92})}catch(e){if(e&&e.code!=='viewer_stopped')toast('Audio could not play here. Use Show passenger.')}return}
+ toast('No '+l.e+' voice on this device. Use Show passenger.');
+}
+
+function renderLangs(){$('#langs').innerHTML=LANGS.map(l=>`<button data-lang="${l.c}" aria-pressed="${l.c===lang}">${l.n} <small>${l.e}</small></button>`).join('')}
+function renderCats(){$('#cats').innerHTML=CATS.map(c=>`<button data-cat="${c}" aria-pressed="${c===cat}">${c==='Mine'?'My templates':c}</button>`).join('')}
+function enHTML(p){const v=vals[p.id]||{};return esc(p.en).replace(/\{(\w+)\}/g,(m,k)=>`<input class="blank" data-k="${esc(k)}" value="${esc(v[k]||'')}" placeholder="${esc(FIELDS[k]||k)}" aria-label="${esc(FIELDS[k]||k)}" inputmode="${k==='bags'||k==='kg'?'numeric':'text'}">`)}
+function txAttr(){const l=L();return `lang="${l.c}" dir="${l.rtl?'rtl':'ltr'}"`}
+function renderList(){
+ const items=all().filter(p=>p.cat===cat);
+ if(!items.length){$('#list').innerHTML='<p class="empty">No templates here yet. Make one in My templates.</p>';return}
+ $('#list').innerHTML=items.map(p=>`<article class="card" data-id="${esc(p.id)}"><h3>${esc(p.title)}${p.sec?' · '+esc(p.sec):''}</h3><p class="en">${enHTML(p)}</p><p class="tx" ${txAttr()}>${esc(fill(p.t[lang]||'',vals[p.id],'___'))}</p><div class="row"><button class="pri" data-act="speak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>Speak</button><button data-act="show"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/></svg>Show passenger</button></div><div class="row tools"><button data-edit="${esc(p.id)}">Edit</button><button data-del="${esc(p.id)}">Delete</button></div></article>`).join('');
+}
+function find(id){return all().find(p=>p.id===id)}
+function rec(id){let m=base.find(x=>x.id===id);if(m)return{arr:'base',m};m=mine.find(x=>x.id===id);return m?{arr:'mine',m}:null}
+function store(){save('gv.base',base);save('gv.mine',mine)}
+function ready(p){const miss=keys(p.en).filter(k=>!(vals[p.id]||{})[k]);if(miss.length){toast('Fill in: '+miss.map(k=>FIELDS[k]||k).join(', '));return null}return fill(p.t[lang]||'',vals[p.id],'')}
+
+let shown=null;
+function show(text,en){const l=L();shown={text,l};const b=$('#sBig');b.textContent=text;b.lang=l.c;b.dir=l.rtl?'rtl':'ltr';$('#sSmall').textContent=en;$('#sYes').textContent=l.yes;$('#sNo').textContent=l.no;$('#show').classList.add('open');$('#sClose').focus()}
+
+$('#langs').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;lang=b.dataset.lang;save('gv.lang',lang);renderLangs();renderList()});
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;cat=b.dataset.cat;renderCats();renderList()});
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;for(const x of document.querySelectorAll('nav button')){x.setAttribute('aria-selected',x===b);$('#'+x.dataset.tab).hidden=x!==b}if(b.dataset.tab==='make')renderMine()});
+$('#list').addEventListener('input',e=>{const i=e.target.closest('.blank');if(!i)return;const c=i.closest('.card'),id=c.dataset.id;(vals[id]=vals[id]||{})[i.dataset.k]=i.value.trim();save('gv.vals',vals);const p=find(id);c.querySelector('.tx').textContent=fill(p.t[lang]||'',vals[id],'___')});
+$('#list').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const p=find(b.closest('.card').dataset.id);const t=ready(p);if(t==null)return;if(b.dataset.act==='speak')say(t,L());else{show(t,fill(p.en,vals[p.id],''));say(t,L())}});
+$('#sClose').addEventListener('click',()=>{$('#show').classList.remove('open');window.speechSynthesis&&speechSynthesis.cancel();T&&T.stop()});
+$('#sSpeak').addEventListener('click',()=>shown&&say(shown.text,shown.l));
+$('#sYes').addEventListener('click',()=>toast('Passenger answered: YES'));
+$('#sNo').addEventListener('click',()=>toast('Passenger answered: NO'));
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(ed)closeEd();else $('#sClose').click()});
+
+/* Live talk */
+const log=[];
+function renderLog(){$('#log').innerHTML=log.map((t,i)=>`<div class="turn"><p class="src">${t.dir==='out'?'You':'Passenger'}: ${esc(t.src)}</p><p class="out" lang="${t.l.c}" dir="${t.l.rtl?'rtl':'ltr'}">${esc(t.out)}</p>${t.done?`<button data-re="${i}">Play again</button>`:''}</div>`).join('')}
+async function translate(text,toName,fromAny){
+ if(!S)throw new Error('none');
+ const r=await S(`You are an interpreter for airport ground staff in the Maldives talking to a passenger. Translate the text below into ${toName}. ${fromAny?'The text may be in any language.':'The text is English spoken by staff.'} Be faithful: same meaning and tone, add nothing. Bad news must sound sincere and apologetic in the natural way for that language, never cheerful wording like "we would like to". Use short, polite, plain sentences. Keep flight numbers, times, gate numbers and counts exactly. Reply with the translation only, no quotes or notes.\n\nText: ${text}`,{modelTier:'quick',cache:false});
+ return r.text.trim();
+}
+async function handle(src){
+ const l=dir==='out'?L():EN;
+ const t={dir,src,out:'Translating…',l,done:false};log.unshift(t);renderLog();
+ try{t.out=await translate(src,dir==='out'?l.e:'English',dir==='in');t.done=true;renderLog();await say(t.out,l)}
+ catch(e){t.out=e&&e.code==='not_granted'?'Translation was not allowed. Turn it on to use live talk.':e&&e.code==='rate_limited'?'Too many requests. Wait a moment and try again.':'Translation is not available here.';renderLog()}
+}
+$('#log').addEventListener('click',e=>{const b=e.target.closest('[data-re]');if(b){const t=log[+b.dataset.re];say(t.out,t.l)}});
+document.querySelector('.dir').addEventListener('click',e=>{const b=e.target.closest('[data-dir]');if(!b)return;dir=b.dataset.dir;for(const x of document.querySelectorAll('.dir button'))x.setAttribute('aria-pressed',x===b);$('#status').textContent=dir==='out'?'Tap, speak one sentence, then pause. After 2 seconds of silence it translates and speaks.':'Hand the phone to the passenger. They tap and speak; you hear it in English.'});
+$('#typedGo').addEventListener('click',()=>{const v=$('#typed').value.trim();if(!v)return;$('#typed').value='';handle(v)});
+
+let buf='',part='',timer=null,on=false;
+function arm(ms=2000){clearTimeout(timer);timer=setTimeout(flush,ms)}
+async function flush(){const s=(buf+' '+part).trim();buf='';part='';if(on&&D){try{await D.stop()}catch(e){}}$('#live').textContent='';if(s)handle(s)}
+$('#mic').addEventListener('click',()=>{
+ if(!D){toast('Voice input is not available in this browser. Type instead.');return}
+ if(on){clearTimeout(timer);flush();return}
+ window.speechSynthesis&&speechSynthesis.cancel();
+ D.start().catch(e=>{toast(e&&e.code==='not_granted'?'Microphone not allowed. Type instead.':'Could not start listening.')});
+});
+
+/* My templates */
+const KEYS='ru, zh, de, it, ko, fa, ps';
+async function trAll(en){
+ const r=await S.json(`You translate messages that airport ground staff give to passengers. Translate the English message below into Russian (ru), Simplified Chinese (zh), German (de), Italian (it), Korean (ko), Dari (fa) and Pashto (ps).
+
+Rules:
+- Be faithful: same facts, same meaning, same tone. Add nothing and leave nothing out.
+- If the English has grammar mistakes, understand what the staff member means and translate that meaning correctly.
+- Match how airline staff in each language really say it. Bad news for the passenger (bags left behind, delays, cancellations, extra charges) must sound sincere and apologetic, using the natural form for delivering bad news in that language (for example German "Leider müssen wir Ihnen mitteilen, dass…", Russian "К сожалению, вынуждены сообщить…"). Never use cheerful or eager wording such as "we would like to", "we are pleased to" or "we are happy to" for bad news.
+- An opening like "This is to inform you" means a formal notice, not a wish.
+- Words in curly brackets such as {flight} are blanks filled in later: copy each one exactly, untranslated, into the natural place in the sentence.
+- Plain, short, polite sentences a tired traveller understands when read aloud.
+
+Return a JSON object with exactly the keys ${KEYS}, each a string.
+
+Message: ${en}`,{modelTier:'complex',cache:false});
+ const t={};for(const l of LANGS){if(!r||typeof r[l.c]!=='string')throw new Error('bad');t[l.c]=r[l.c]}
+ return t;
+}
+async function backAll(t){
+ const r=await S.json(`Below are 7 translations of one airport staff message. Translate each one back into English as literally as you can, keeping its tone (polite, apologetic, cheerful, cold), so the staff member can check what the passenger will actually hear. Keep {blanks} as they are. Return a JSON object with exactly the keys ${KEYS}, each a string.
+
+${LANGS.map(l=>l.c+' ('+l.e+'): '+t[l.c]).join('\n')}`,{modelTier:'default',cache:false});
+ const b={};for(const l of LANGS){if(!r||typeof r[l.c]!=='string')throw new Error('bad');b[l.c]=r[l.c]}
+ return b;
+}
+function renderMine(){
+ $('#mine').innerHTML=mine.length?mine.map(m=>`<div class="card mine"><h3>${esc(m.title)} · ${esc(m.cat)}</h3><p class="en">${esc(m.en)}</p>${LANGS.map(l=>`<p class="tr" lang="${l.c}" dir="${l.rtl?'rtl':'ltr'}">${esc(l.e)}: ${esc(m.t[l.c]||'')}</p>${m.back&&m.back[l.c]?`<p class="back">Passenger hears: ${esc(m.back[l.c])}</p>`:''}`).join('')}<p class="note" data-msg="${esc(m.id)}"></p><div class="row"><button data-use="${esc(m.id)}">Use</button><button data-edit="${esc(m.id)}">Edit</button><button data-check="${esc(m.id)}">Check meaning</button><button data-del="${esc(m.id)}">Delete</button></div></div>`).join(''):'<p class="empty">No saved templates yet.</p>';
+}
+$('#chips').innerHTML=Object.keys(FIELDS).map(k=>`<button data-chip="${k}">{${k}}</button>`).join('');
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-chip]');if(!b)return;const ta=$('#mText'),p=ta.selectionStart??ta.value.length;ta.value=ta.value.slice(0,p)+'{'+b.dataset.chip+'}'+ta.value.slice(ta.selectionEnd??p);ta.focus()});
+$('#mine').addEventListener('click',async e=>{
+ const u=e.target.closest('[data-use]'),c=e.target.closest('[data-check]'),r=null;
+ if(c||r){
+  const id=(c||r).dataset[c?'check':'redo'],m=mine.find(x=>x.id===id),msg=document.querySelector(`[data-msg="${CSS.escape(id)}"]`);
+  if(!S){msg.textContent='Translation is not available here.';return}
+  (c||r).disabled=true;msg.textContent=c?'Checking what each passenger will hear…':'Translating again with the improved rules…';
+  try{if(r){m.t=await trAll(m.en);delete m.back}m.back=await backAll(m.t);save('gv.mine',mine);renderMine();renderList()}
+  catch(err){msg.textContent=err&&err.code==='rate_limited'?'Too many requests. Try again in a moment.':'Could not finish this time. Try again.';(c||r).disabled=false}
+  return;
+ }
+ if(u){cat='Mine';renderCats();renderList();document.querySelector('[data-tab=phr]').click()}
+});
+$('#mSave').addEventListener('click',async()=>{
+ const en=$('#mText').value.trim().replace(/\[(\w[\w ]*)\]/g,(m,k)=>'{'+k.toLowerCase().replace(/ /g,'')+'}');
+ const title=$('#mTitle').value.trim()||en.slice(0,32);
+ if(!en){toast('Write the phrase first');return}
+ if(!S){$('#mMsg').textContent='Automatic translation is not available here, so this template cannot be translated yet.';return}
+ const btn=$('#mSave');btn.disabled=true;$('#mMsg').textContent='Translating into 7 languages…';
+ try{
+  const t=await trAll(en);
+  const m={id:'m'+Date.now(),cat:$('#mCat').value,title,en,t};
+  $('#mMsg').textContent='Checking what each passenger will hear…';
+  try{m.back=await backAll(t)}catch(e){}
+  mine.unshift(m);save('gv.mine',mine);
+  $('#mText').value='';$('#mTitle').value='';$('#mMsg').textContent='Saved. Read "Passenger hears" below to check the meaning, then find it under Phrases → My templates.';renderMine();renderList();
+ }catch(e){$('#mMsg').textContent=e&&e.code==='rate_limited'?'Too many requests. Try again in a moment.':'Could not translate this time. Try again.'}
+ btn.disabled=false;
+});
+/* Edit and delete for every template */
+function twoTap(b,label,fn){
+ if(b.dataset.armed){clearTimeout(+b.dataset.armed);fn();return}
+ const old=b.textContent;b.textContent=label;b.classList.add('danger');
+ b.dataset.armed=setTimeout(()=>{b.textContent=old;b.classList.remove('danger');delete b.dataset.armed},3500);
+}
+let ed=null;
+function edLangs(){$('#eLangs').innerHTML=LANGS.map(l=>`<label>${esc(l.e)} · ${esc(l.n)}<textarea class="lt" data-l="${l.c}" lang="${l.c}" dir="${l.rtl?'rtl':'ltr'}" rows="2">${esc(ed.t[l.c]||'')}</textarea></label>${ed.back&&ed.back[l.c]?`<p class="back" data-b="${l.c}">Passenger hears: ${esc(ed.back[l.c])}</p>`:''}`).join('')}
+function readEd(){for(const x of document.querySelectorAll('#eLangs [data-l]'))ed.t[x.dataset.l]=x.value.trim()}
+function openEd(id){
+ const r=rec(id);if(!r)return;
+ ed={id,t:{...r.m.t},back:r.m.back?{...r.m.back}:{}};
+ $('#eTitle').value=r.m.title;$('#eCat').value=r.m.cat;$('#eEn').value=r.m.en;$('#eMsg').textContent='';
+ edLangs();$('#ed').classList.add('open');$('#ed').scrollTop=0;$('#eTitle').focus();
+}
+function closeEd(){$('#ed').classList.remove('open');ed=null}
+$('#eLangs').addEventListener('input',e=>{const x=e.target.closest('[data-l]');if(!x||!ed)return;delete ed.back[x.dataset.l];const b=document.querySelector(`[data-b="${x.dataset.l}"]`);if(b)b.remove()});
+$('#eCancel').addEventListener('click',closeEd);
+$('#eRedo').addEventListener('click',async()=>{
+ if(!S){$('#eMsg').textContent='Automatic translation is not available here. You can still edit the translations by hand.';return}
+ const en=$('#eEn').value.trim();if(!en){$('#eMsg').textContent='Write the English first.';return}
+ const b=$('#eRedo');b.disabled=true;$('#eMsg').textContent='Translating into 7 languages…';
+ try{ed.t=await trAll(en);ed.back={};edLangs();$('#eMsg').textContent='Checking what each passenger will hear…';ed.back=await backAll(ed.t);edLangs();$('#eMsg').textContent='Done. Read "Passenger hears", then Save changes.'}
+ catch(e){$('#eMsg').textContent=e&&e.code==='rate_limited'?'Too many requests. Try again in a moment.':'Could not translate this time. Try again.'}
+ b.disabled=false;
+});
+$('#eCheck').addEventListener('click',async()=>{
+ if(!S){$('#eMsg').textContent='Meaning check is not available here.';return}
+ readEd();const b=$('#eCheck');b.disabled=true;$('#eMsg').textContent='Checking what each passenger will hear…';
+ try{ed.back=await backAll(ed.t);edLangs();$('#eMsg').textContent='Read "Passenger hears" under each language.'}
+ catch(e){$('#eMsg').textContent='Could not check this time. Try again.'}
+ b.disabled=false;
+});
+$('#eSave').addEventListener('click',()=>{
+ readEd();
+ const en=$('#eEn').value.trim().replace(/\[(\w[\w ]*)\]/g,(m,k)=>'{'+k.toLowerCase().replace(/ /g,'')+'}');
+ if(!en){$('#eMsg').textContent='The English phrase cannot be empty.';return}
+ const empty=LANGS.filter(l=>!ed.t[l.c]);if(empty.length){$('#eMsg').textContent='Missing translation: '+empty.map(l=>l.e).join(', ');return}
+ const ks=keys(en),bad=LANGS.filter(l=>ks.some(k=>!ed.t[l.c].includes('{'+k+'}')));
+ if(bad.length){$('#eMsg').textContent='These translations are missing a blank like {'+ks.join('}, {')+'}: '+bad.map(l=>l.e).join(', ')+'. Add it, or tap Translate again.';return}
+ const r=rec(ed.id);if(!r){closeEd();return}
+ Object.assign(r.m,{title:$('#eTitle').value.trim()||en.slice(0,32),cat:$('#eCat').value,en,t:{...ed.t}});
+ if(Object.keys(ed.back).length)r.m.back={...ed.back};else delete r.m.back;
+ store();closeEd();renderList();renderMine();toast('Template saved');
+});
+document.addEventListener('click',e=>{
+ const ebtn=e.target.closest('[data-edit]');if(ebtn){openEd(ebtn.dataset.edit);return}
+ const d=e.target.closest('[data-del]');if(!d)return;
+ twoTap(d,'Tap again to delete',()=>{const id=d.dataset.del;base=base.filter(m=>m.id!==id);mine=mine.filter(m=>m.id!==id);delete vals[id];save('gv.vals',vals);store();renderList();renderMine();toast('Template deleted')});
+});
+$('#restore').addEventListener('click',e=>twoTap(e.currentTarget,'Tap again to restore',()=>{base=JSON.parse(JSON.stringify(BUILT));store();renderList();toast('Ready-made phrases restored')}));
+$('#copyPack').addEventListener('click',()=>{const s=JSON.stringify({gatevoice:1,templates:mine});navigator.clipboard.writeText(s).then(()=>toast('Pack copied. Send it to your team.'),()=>{$('#pack').value=s;toast('Copy the text from the box below')})});
+$('#importPack').addEventListener('click',()=>{
+ try{const o=JSON.parse($('#pack').value);const list=(o.templates||[]).filter(m=>m&&typeof m.en==='string'&&m.t&&LANGS.every(l=>typeof m.t[l.c]==='string')).map((m,i)=>({id:'m'+Date.now()+'_'+i,cat:CATS.includes(m.cat)&&m.cat!=='Mine'?m.cat:'Help',title:String(m.title||m.en).slice(0,60),en:m.en,t:Object.fromEntries(LANGS.map(l=>[l.c,m.t[l.c]]))}));
+  if(!list.length)throw 0;mine=list.concat(mine);save('gv.mine',mine);$('#pack').value='';renderMine();renderList();toast(list.length+' template(s) imported')}
+ catch(e){toast('That pack could not be read')}
+});
+
+renderLangs();renderCats();renderList();
+if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>{};
+if(window.claude&&claude.use){
+ claude.use('sample').then(x=>{S=x});
+ claude.use('tts').then(x=>{T=x});
+ claude.use('dictation').then(x=>{D=x;if(!D)return;
+  D.onPartial(({text})=>{part=text;$('#live').textContent=(buf+' '+part).trim();arm()});
+  D.onFinal(({text})=>{buf=(buf+' '+text).trim();part='';$('#live').textContent=buf;arm()});
+  D.onState(({state})=>{on=state==='listening';$('#mic').classList.toggle('on',on);$('#mic').setAttribute('aria-label',on?'Listening. Tap to finish':'Tap and speak');if(on){$('#status').textContent='Listening… pause for 2 seconds when you finish.';arm(6000)}});
+ });
+}
+}
+</script>
+</body>
+</html>

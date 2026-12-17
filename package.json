@@ -1,0 +1,36 @@
+{
+  "name": "gatevoice",
+  "version": "1.0.0",
+  "description": "Free, open-source PWA that helps airport ground staff talk to passengers who do not speak English.",
+  "scripts": {
+    "dev": "vite",
+    "dev:api": "npm --prefix worker run dev",
+    "build": "tsc --noEmit -p . && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit -p . && npm --prefix worker run typecheck",
+    "deploy": "npm run build && npm --prefix worker run deploy",
+    "icons": "node scripts/make-icons.mjs"
+  },
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@fontsource/atkinson-hyperlegible": "^5.3.1",
+    "idb": "^8.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "fake-indexeddb": "^6.2.9",
+    "sharp": "^0.35.6",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2"
+  },
+  "private": true
+}
